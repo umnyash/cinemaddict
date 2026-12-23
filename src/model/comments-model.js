@@ -39,7 +39,7 @@ export default class CommentsModel extends Observable {
     const commentIndex = this.#comments.findIndex(({ id }) => id === commentId);
 
     if (commentIndex === -1) {
-      throw new Error(`Can't delete unexisting event (id: ${commentId})`);
+      throw new Error(`Can't delete unexisting comment (id: ${commentId})`);
     }
 
     try {
