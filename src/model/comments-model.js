@@ -63,15 +63,17 @@ export default class CommentsModel extends Observable {
     this.#movieId = movieId;
 
     try {
-      this.#comments = await this.#apiService.getCommentsByMovieId(movieId);
-      this.#loadingStatus = RequestStatus.SUCCESS;
-    } catch {
-      this.#loadingStatus = RequestStatus.ERROR;
-    }
+      const comments = await this.#apiService.getCommentsByMovieId(movieId);
 
-    this._notify(EventType.COMMENTS_LOAD, {
-      movieId,
-      comments: this.#comments,
-    });
+      if (movieId === this.#movieId) {
+        this.#comments = comments;
+        this.#loadingStatus = RequestStatus.SUCCESS;
+        this._notify(EventType.COMMENTS_LOAD, { movieId, comments });
+      }
+    } catch {
+      if (movieId === this.#movieId) {
+        this.#loadingStatus = RequestStatus.ERROR;
+      }
+    }
   }
 }
